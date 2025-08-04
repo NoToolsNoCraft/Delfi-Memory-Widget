@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta property="og:title" content="Herbalia Igra Memorija" />
+	<meta property="og:description" content="Herbalia Igra Memorija" />
+	<meta property="og:image" content="https://raw.githubusercontent.com/NoToolsNoCraft/Herbalia-Memory-Igra/refs/heads/main/herbalia-thumbnail.webp" />
+	<meta property="og:url" content="https://notoolsnocraft.github.io/Herbalia-Memory-Igra/" />
+	<meta property="og:type" content="website" />
+
+	<title>Herbalia Beauty Match</title>
+
+	<!--ONLY Font Awesome 6.5 -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link href="https://fonts.googleapis.com/css?family=Chicle" rel="stylesheet">
+	<link rel="stylesheet" href="css/app.css">
+	<link rel="stylesheet" href="public/css/all.min.css">
+
+</head>
+<body>
+
+	<button id="openGameButton" aria-label="Play Memory Game 🎮">🎮 Memoriši. Poveži. Osvoji</button>
+	<!-- Overlay + Slide-in Memory Game Panel -->
+<div id="memoryGameOverlay" class="memory-overlay" aria-hidden="true">
+  <aside id="memoryGamePanel" role="dialog" aria-modal="true" aria-labelledby="memoryGameTitle">
+    
+	<button class="close-btn" aria-label="Close Memory Game">
+		<i class="fas fa-times"></i>
+	</button>
+    <!-- Memory Game Content -->
+    
+	
+	<div class="container">
+
+	
+
+		<div class="internal">
+		<img src="delfi-logo.webp" alt="Herbalia Logo" class="logo">
+		<h1 id="memoryGameTitle">Igraj i osvoji</h1>
+
+		<div class = "dashboard">
+			<div class="dashboard-element">
+				<i class=" dashboard-icon fas fa-stopwatch"></i> <span id="timer"></span>
+			</div>
+			<div class="dashboard-element">
+				<i class=" dashboard-icon fas fa-clone"></i> <span id="moves"></span>
+			</div>
+			<div class="dashboard-element">
+				<i id = "reset" class="fas fa-redo-alt"></i> <span></span>
+			</div>
+
+			
+		</div>
+		
+		<div id="stars">
+			<i class="fas fa-star" id="rating-poor"></i>
+			<i class="fas fa-star" id="rating-average"></i>
+			<i class="fas fa-star" id="rating-perfect"></i>
+		</div>
+			
+
+		<div id="form" style="display: none;">
+			<input type="radio" id="type1Mode"
+				name="difficulty" value="type1" checked="checked">
+			<label class="checked" for="type1Mode">Herbalia</label>
+		</div>
+
+
+		<div class="game-board">
+            
+        </div>
+        <div id="startHint" class="start-hint">
+            <div class="arrow">⬆</div>
+            <div class="hint-text">Klikni ovde da započneš igru</div>
+        </div>
+        
+    </div>
+
+
+	<div class="modal hide">
+					<div class="modal-inner">
+						<h3>Fenomenalno urađeno!</h3>
+						<p class="modal-text">Rešili ste igru za <span id="final-time"></span> sekundi i <span id="final-moves"></span> poteza!</p>
+						<p class="modal-text" id="final-rating"></p>
+						<div id="result-form" style="margin-top: 20px;">
+							<h3>Osvoji nagradu!</h3>
+							<p>Unesi svoje podatke kako bismo ti poslali popust ili nagradu ako si među najboljima:</p>
+							<form id="submit-result-form">
+								<label for="name">Ime i prezime:</label><br />
+								<input type="text" id="name" name="name" required /><br /><br />
+								<label for="email">Email adresa:</label><br />
+								<input type="email" id="email" name="email" required /><br /><br />
+								<input type="hidden" id="game-time" name="gameTime" />
+								<input type="hidden" id="game-moves" name="gameMoves" />
+								<input type="hidden" id="game-score" name="gameScore" />
+								<button type="submit">Pošalji rezultat</button>
+								<p class="modal-text" id="replay"><i class="fas fa-redo-alt"></i> Igraj ponovo?</p>
+							</form>
+							<p id="thank-you-message" style="display: none; color: green; margin-top: 10px;">
+								Hvala! Tvoj rezultat je poslat.
+							</p>
+							
+						</div>
+						
+						
+						<div class="share-buttons">
+							<p>Tvoja memorija je sjajna! 🌿 Izazovi prijatelja i uporedite rezultate:</p>
+							<a id="shareFacebook" class="share-btn fb" target="_blank">📘 Facebook</a>
+							<a id="shareWhatsApp" class="share-btn wa" target="_blank">📱 WhatsApp</a>
+							<a id="shareViber" class="share-btn vb" target="_blank">📩 Viber</a>
+							<a id="shareTelegram" class="share-btn tg" target="_blank">🚀 Telegram</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</aside>
+	</div>
+	<script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>
